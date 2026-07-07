@@ -1,18 +1,25 @@
 import type { ReactNode } from 'react';
 
-// The <Card> from Session 5's guided exercise, carried forward as
-// infrastructure. Some milestones need more from it (a selected look, a
-// click handler): extending this component's props is expected.
+// Session 8 reference: the Card extended with a selected look and a click
+// handler, as earlier sessions build up.
 
 interface CardProps {
     title: string;
     subtitle?: string;
     children: ReactNode;
+    selected?: boolean;
+    onClick?: () => void;
 }
 
-function Card({ title, subtitle, children }: CardProps) {
+function Card({
+    title,
+    subtitle,
+    children,
+    selected = false,
+    onClick,
+}: CardProps) {
     return (
-        <div className="card">
+        <div className={selected ? 'card selected' : 'card'} onClick={onClick}>
             <h2>{title}</h2>
             {subtitle ? <p>{subtitle}</p> : null}
             {children}

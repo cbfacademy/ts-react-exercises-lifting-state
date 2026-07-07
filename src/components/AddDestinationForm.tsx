@@ -1,20 +1,72 @@
-// This shell is identical to the Session 7 starter, because the finished
-// form is that session's guided exercise. Paste in your Session 7 version,
-// or rebuild it.
-//
-// As a reminder:
-//
-// TODO: three controlled inputs: name, imageUrl, and phase (a select with
-//       the three literal values), with one useState per field.
-// TODO: an onSubmit handler that calls
-//       api.addDestination({ name, imageUrl, phase }).
-// TODO: disable the submit button while the request is in flight.
-//
-// For the mini-project (milestone 6) the new destination must appear in the
-// list without refetching, so the form will need a callback prop from App.
+import { useState, type FormEvent } from 'react';
+import { api, type Destination } from '../api';
 
-function AddDestinationForm() {
-    return null;
+// Session 8 reference: a controlled add form. On success it reports the new
+// destination up to App (which inserts it without refetching) and clears.
+
+interface AddDestinationFormProps {
+    onAdd: (destination: Destination) => void;
+}
+
+function AddDestinationForm({ onAdd }: AddDestinationFormProps) {
+    const [name, setName] = useState('');
+    const [imageUrl, setImageUrl] = useState('');
+    const [phase, setPhase] = useState<Destination['phase']>('dreaming');
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    function handleSubmit(event: FormEvent) {
+        event.preventDefault();
+        setSubmitting(true);
+        setError(null);
+        api.addDestination({ name, imageUrl, phase })
+            .then((created) => {
+                onAdd(created);
+                setName('');
+                setImageUrl('');
+                setPhase('dreaming');
+            })
+            .catch((err) => {
+                setError(err instanceof Error ? err.message : 'Unknown error');
+            })
+            .finally(() => setSubmitting(false));
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <label>
+                Name
+                <input
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                />
+            </label>
+            <label>
+                Image URL
+                <input
+                    value={imageUrl}
+                    onChange={(event) => setImageUrl(event.target.value)}
+                />
+            </label>
+            <label>
+                Phase
+                <select
+                    value={phase}
+                    onChange={(event) =>
+                        setPhase(event.target.value as Destination['phase'])
+                    }
+                >
+                    <option value="dreaming">Dreaming</option>
+                    <option value="planned">Planned</option>
+                    <option value="visited">Visited</option>
+                </select>
+            </label>
+            {error && <p className="error">{error}</p>}
+            <button type="submit" disabled={submitting}>
+                Add destination
+            </button>
+        </form>
+    );
 }
 
 export default AddDestinationForm;
