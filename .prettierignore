@@ -1,0 +1,7 @@
+node_modules
+dist
+package-lock.json
+test-results
+
+# json-server rewrites this at runtime; kept in the API-shape shown to students
+db.json

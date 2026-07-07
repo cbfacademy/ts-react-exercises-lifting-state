@@ -1,0 +1,109 @@
+/* The Session 7 styling baseline, extended for Session 8 with the filter
+   bar and the detail panel. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        sans-serif;
+    line-height: 1.5;
+    background-color: #f4f4f5;
+    color: #18181b;
+}
+
+#root {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #d4d4d8;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.card.highlighted {
+    border-color: #f59e0b;
+    background-color: #fffbeb;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.grid .card {
+    margin-bottom: 0;
+}
+
+.card.selected {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+.done {
+    text-decoration: line-through;
+    color: #71717a;
+}
+
+.error {
+    color: #b91c1c;
+    font-size: 0.875rem;
+    margin: 0.25rem 0;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-bar input,
+.filter-bar select {
+    font: inherit;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.detail {
+    background-color: #ffffff;
+    border: 2px solid #2563eb;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.detail img {
+    display: block;
+    width: 160px;
+    border-radius: 8px;
+}

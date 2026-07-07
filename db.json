@@ -1,0 +1,14 @@
+{
+    "destinations": [
+        { "id": "d01", "name": "Kyoto, Japan", "imageUrl": "/destinations/kyoto.svg", "phase": "visited" },
+        { "id": "d02", "name": "Reykjavik, Iceland", "imageUrl": "/destinations/reykjavik.svg", "phase": "planned" },
+        { "id": "d03", "name": "Marrakesh, Morocco", "imageUrl": "/destinations/marrakesh.svg", "phase": "dreaming" },
+        { "id": "d04", "name": "Queenstown, New Zealand", "imageUrl": "/destinations/queenstown.svg", "phase": "visited" },
+        { "id": "d05", "name": "Lisbon, Portugal", "imageUrl": "/destinations/lisbon.svg", "phase": "planned" },
+        { "id": "d06", "name": "Banff, Canada", "imageUrl": "/destinations/banff.svg", "phase": "dreaming" },
+        { "id": "d07", "name": "Hanoi, Vietnam", "imageUrl": "/destinations/hanoi.svg", "phase": "planned" },
+        { "id": "d08", "name": "Cusco, Peru", "imageUrl": "/destinations/cusco.svg", "phase": "visited" },
+        { "id": "d09", "name": "Cape Town, South Africa", "imageUrl": "/destinations/capetown.svg", "phase": "dreaming" },
+        { "id": "d10", "name": "Tromso, Norway", "imageUrl": "/destinations/tromso.svg", "phase": "visited" }
+    ]
+}
